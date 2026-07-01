@@ -1,375 +1,199 @@
-// ========================================
-// DADOS DO CARDÁPIO
-// ========================================
-const menuData = {
+/* =============================================================
+   BRASA SMASH — script.js
+   Organização: 1) dados do cardápio  2) renderização das comandas
+   3) tabs  4) header no scroll  5) menu mobile  6) contador animado
+   Tudo em vanilla JS, sem dependências.
+   ============================================================= */
+
+/* -------------------------------------------------------------
+   1) DADOS DO CARDÁPIO
+   Cada item tem número de comanda, nome, descrição e preço(s).
+   "double" é opcional — quando existe, mostramos as duas colunas.
+------------------------------------------------------------- */
+const CARDAPIO = {
   burgers: [
-    {
-      id: 'b1',
-      name: 'Clássico Artesanal',
-      description: 'Pão brioche, blend 180g, queijo cheddar, alface, tomate e maionese da casa.',
-      price: 28.90,
-      image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=600&auto=format&fit=crop'
-    },
-    {
-      id: 'b2',
-      name: 'Bacon Smash',
-      description: 'Duplo blend 100g, bacon crocante, queijo prato, cebola caramelizada e barbecue.',
-      price: 34.90,
-      image: 'https://images.unsplash.com/photo-1551782450-a2132b4ba21d?q=80&w=600&auto=format&fit=crop'
-    },
-    {
-      id: 'b3',
-      name: 'Veggie Especial',
-      description: 'Hambúrguer de grão de bico e quinoa, queijo brie, rúcula e geleia de pimenta.',
-      price: 31.90,
-      image: 'https://6a2f807cd2c53535166bdd78.imgix.net/Burger-Veggie-Especial-387634.jpeg'
-    },
-    {
-      id: 'b4',
-      name: 'Cheddar Duplo',
-      description: 'Dois blends 120g, dobro de cheddar derretido, cebola crispy e maionese de alho.',
-      price: 36.90,
-      image: 'https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?q=80&w=600&auto=format&fit=crop'
-    }
+    { num: "01", nome: "Clássico", desc: "Pão brioche, carne smash, queijo prato, picles e maionese da casa.", single: 25, double: 34 },
+    { num: "02", nome: "Brasa", desc: "Pão brioche, carne smash, cheddar, bacon crocante, cebola caramelizada e molho brasa.", single: 32, double: 42 },
+    { num: "03", nome: "Ovo na Brasa", desc: "Pão brioche, carne smash, queijo prato, ovo e maionese da casa.", single: 30, double: 40 },
+    { num: "04", nome: "Verde e Cru", desc: "Pão brioche, carne smash, queijo prato, alface, tomate, cebola roxa e molho especial.", single: 29, double: 38 },
+    { num: "05", nome: "Duplo Fumaça", desc: "2 carnes smash de 100g, cheddar, bacon e molho bbq defumado.", single: 45 },
+    { num: "06", nome: "Frango Crispy", desc: "Frango empanado crocante, queijo prato, maionese picante e alface.", single: 28 },
+    { num: "07", nome: "Falafel Verde", desc: "Hambúrguer de falafel, coentro, coleslaw e picles.", single: 34 },
+    { num: "08", nome: "Peixe da Casa", desc: "Peixe empanado, queijo prato e molho tártaro da casa.", single: 36 },
   ],
-  sides: [
-    {
-      id: 's1',
-      name: 'Batata Rústica',
-      description: 'Batatas assadas com casca, alecrim e flor de sal, acompanha maionese da casa.',
-      price: 16.90,
-      image: 'https://images.unsplash.com/photo-1576107232684-1279f390859f?q=80&w=600&auto=format&fit=crop'
-    },
-    {
-      id: 's2',
-      name: 'Onion Rings',
-      description: 'Anéis de cebola empanados e crocantes, servidos com molho barbecue.',
-      price: 18.90,
-      image: 'https://images.unsplash.com/photo-1639024471283-03518883512d?q=80&w=600&auto=format&fit=crop'
-    }
+  hotdogs: [
+    { num: "01", nome: "Clássico Dog", desc: "Pão, salsicha artesanal, mostarda e ketchup.", single: 16 },
+    { num: "02", nome: "Bacon Dog", desc: "Pão, salsicha enrolada em bacon e coleslaw.", single: 24 },
+    { num: "03", nome: "Cheese Dog", desc: "Pão, salsicha, queijo cremoso e bacon picado.", single: 27 },
   ],
-  drinks: [
-    {
-      id: 'd1',
-      name: 'Refrigerante Lata',
-      description: 'Coca-Cola, Guaraná ou Fanta - 350ml geladinho.',
-      price: 6.50,
-      image: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?q=80&w=600&auto=format&fit=crop'
-    },
-    {
-      id: 'd2',
-      name: 'Limonada Artesanal',
-      description: 'Limão fresco, hortelã e xarope da casa - 400ml.',
-      price: 9.90,
-      image: 'https://images.unsplash.com/photo-1621263764928-df1444c5e859?q=80&w=600&auto=format&fit=crop'
-    }
-  ]
+  acompanhamentos: [
+    { num: "01", nome: "Batata Rústica", desc: "Batata com páprica e sal. Acompanha maionese da casa.", single: 18 },
+    { num: "02", nome: "Anéis de Cebola", desc: "7 anéis de cebola empanados e crocantes.", single: 19 },
+    { num: "03", nome: "Frango em Tiras", desc: "8 pedaços de peito de frango empanado.", single: 20 },
+    { num: "04", nome: "Batata com Queijo", desc: "Batata rústica, queijo cremoso e páprica.", single: 23 },
+    { num: "05", nome: "Batata Bacon", desc: "Batata rústica, queijo cremoso e bacon picado.", single: 27 },
+  ],
+  sobremesas: [
+    { num: "01", nome: "Brownie", desc: "Individual, servido quentinho.", single: 12 },
+    { num: "02", nome: "Brownie c/ Sorvete", desc: "Brownie quente, sorvete e calda de chocolate.", single: 22 },
+    { num: "03", nome: "Torta de Maçã", desc: "Com calda de caramelo e sorvete.", single: 21 },
+    { num: "04", nome: "Cheesecake", desc: "Com calda de frutas vermelhas.", single: 26 },
+  ],
+  bebidas: [
+    { num: "01", nome: "Limonada da Casa", desc: "400ml · Limão e hortelã, com ou sem açúcar.", single: 14 },
+    { num: "02", nome: "Limonada Gengibre", desc: "400ml · Limão e gengibre.", single: 14 },
+    { num: "03", nome: "Milkshake", desc: "300ml · Sorvete e calda, consulte sabores.", single: 20 },
+    { num: "04", nome: "Refrigerante Lata", desc: "Várias opções disponíveis.", single: 8 },
+    { num: "05", nome: "Água", desc: "Com ou sem gás.", single: 6 },
+    { num: "06", nome: "Suco Natural", desc: "300ml · Sabor do dia.", single: 9 },
+  ],
 };
 
-// ========================================
-// ESTADO DO CARRINHO
-// ========================================
-let cart = [];
-
-const WHATSAPP_NUMBER = '5585991067509'; // Substituir pelo número real (formato 55DDDNUMERO)
-
-// ========================================
-// FORMATAÇÃO
-// ========================================
-function formatPrice(value) {
-  return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+/* -------------------------------------------------------------
+   2) RENDERIZAÇÃO DAS COMANDAS (tickets)
+------------------------------------------------------------- */
+function formatarPreco(valor) {
+  return valor.toFixed(2).replace(".", ",");
 }
 
-// ========================================
-// RENDERIZAÇÃO DO CARDÁPIO
-// ========================================
-function renderMenu() {
-  renderGrid('grid-burgers', menuData.burgers);
-  renderGrid('grid-sides', menuData.sides);
-  renderGrid('grid-drinks', menuData.drinks);
-}
-
-function renderGrid(elementId, items) {
-  const grid = document.getElementById(elementId);
-  grid.innerHTML = items.map(item => `
-    <div class="menu-card">
-      <div class="menu-card__image">
-        <img src="${item.image}" alt="${item.name}" loading="lazy">
+function criarTicket(item) {
+  const precosHTML = item.double
+    ? `
+      <div class="ticket__prices">
+        <span class="ticket__price-label">Único</span>
+        <span class="ticket__price-value">R$ ${formatarPreco(item.single)}</span>
       </div>
-      <div class="menu-card__body">
-        <h4 class="menu-card__title">${item.name}</h4>
-        <p class="menu-card__desc">${item.description}</p>
-        <div class="menu-card__footer">
-          <span class="menu-card__price">${formatPrice(item.price)}</span>
-        </div>
-        <button class="btn--add" data-id="${item.id}">+ Adicionar ao Carrinho</button>
+      <div class="ticket__prices" style="margin-top:6px;">
+        <span class="ticket__price-label">Duplo</span>
+        <span class="ticket__price-value">R$ ${formatarPreco(item.double)}</span>
       </div>
-    </div>
-  `).join('');
-}
-
-// ========================================
-// FUNÇÕES DO CARRINHO
-// ========================================
-function findItemById(id) {
-  return [...menuData.burgers, ...menuData.sides, ...menuData.drinks].find(item => item.id === id);
-}
-
-function addToCart(id) {
-  const product = findItemById(id);
-  if (!product) return;
-
-  const existing = cart.find(item => item.id === id);
-  if (existing) {
-    existing.qty += 1;
-  } else {
-    cart.push({ ...product, qty: 1 });
-  }
-
-  updateCartUI();
-  showToast(`${product.name} adicionado ao carrinho!`);
-}
-
-function increaseQty(id) {
-  const item = cart.find(i => i.id === id);
-  if (item) item.qty += 1;
-  updateCartUI();
-}
-
-function decreaseQty(id) {
-  const item = cart.find(i => i.id === id);
-  if (item) {
-    item.qty -= 1;
-    if (item.qty <= 0) {
-      cart = cart.filter(i => i.id !== id);
-    }
-  }
-  updateCartUI();
-}
-
-function removeFromCart(id) {
-  cart = cart.filter(i => i.id !== id);
-  updateCartUI();
-}
-
-function getCartTotal() {
-  return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-}
-
-function getCartCount() {
-  return cart.reduce((sum, item) => sum + item.qty, 0);
-}
-
-// ========================================
-// RENDERIZAÇÃO DO CARRINHO
-// ========================================
-function updateCartUI() {
-  const cartBody = document.getElementById('cartBody');
-  const cartCount = document.getElementById('cartCount');
-  const cartTotal = document.getElementById('cartTotal');
-
-  cartCount.textContent = getCartCount();
-  cartTotal.textContent = formatPrice(getCartTotal());
-
-  if (cart.length === 0) {
-    cartBody.innerHTML = `<p class="cart-empty">Seu carrinho está vazio.</p>`;
-    return;
-  }
-
-  cartBody.innerHTML = cart.map(item => `
-    <div class="cart-item">
-      <div class="cart-item__image">
-        <img src="${item.image}" alt="${item.name}">
+    `
+    : `
+      <div class="ticket__prices">
+        <span class="ticket__price-label">Preço</span>
+        <span class="ticket__price-value">R$ ${formatarPreco(item.single)}</span>
       </div>
-      <div class="cart-item__info">
-        <div class="cart-item__name">${item.name}</div>
-        <div class="cart-item__price">${formatPrice(item.price)}</div>
-        <div class="cart-item__controls">
-          <button class="qty-btn" data-action="decrease" data-id="${item.id}">-</button>
-          <span class="cart-item__qty">${item.qty}</span>
-          <button class="qty-btn" data-action="increase" data-id="${item.id}">+</button>
-          <button class="cart-item__remove" data-action="remove" data-id="${item.id}">Remover</button>
-        </div>
-      </div>
-    </div>
-  `).join('');
+    `;
+
+  return `
+    <article class="ticket">
+      <span class="ticket__number">Nº ${item.num}</span>
+      <h3 class="ticket__name">${item.nome}</h3>
+      <p class="ticket__desc">${item.desc}</p>
+      <hr class="ticket__rule">
+      ${precosHTML}
+    </article>
+  `;
 }
 
-// ========================================
-// TOAST
-// ========================================
-let toastTimeout;
-function showToast(message) {
-  const toast = document.getElementById('toast');
-  toast.textContent = message;
-  toast.classList.add('show');
-
-  clearTimeout(toastTimeout);
-  toastTimeout = setTimeout(() => {
-    toast.classList.remove('show');
-  }, 2500);
+function renderizarCardapio(categoria) {
+  const grid = document.getElementById("menuGrid");
+  if (!grid) return;
+  const itens = CARDAPIO[categoria] || [];
+  grid.innerHTML = itens.map(criarTicket).join("");
 }
 
-// ========================================
-// MODAL DO CARRINHO
-// ========================================
-const cartBtn = document.getElementById('cartBtn');
-const cartModal = document.getElementById('cartModal');
-const cartOverlay = document.getElementById('cartOverlay');
-const cartClose = document.getElementById('cartClose');
-
-function openCart() {
-  cartModal.classList.add('active');
-  cartOverlay.classList.add('active');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeCart() {
-  cartModal.classList.remove('active');
-  cartOverlay.classList.remove('active');
-  document.body.style.overflow = '';
-}
-
-cartBtn.addEventListener('click', openCart);
-cartClose.addEventListener('click', closeCart);
-cartOverlay.addEventListener('click', closeCart);
-
-// ========================================
-// EVENTOS DELEGADOS - ADICIONAR / QUANTIDADE
-// ========================================
-document.addEventListener('click', (e) => {
-  const addBtn = e.target.closest('.btn--add');
-  if (addBtn) {
-    addToCart(addBtn.dataset.id);
-    return;
-  }
-
-  const qtyBtn = e.target.closest('.qty-btn, .cart-item__remove');
-  if (qtyBtn) {
-    const id = qtyBtn.dataset.id;
-    const action = qtyBtn.dataset.action;
-
-    if (action === 'increase') increaseQty(id);
-    if (action === 'decrease') decreaseQty(id);
-    if (action === 'remove') removeFromCart(id);
-  }
-});
-
-// ========================================
-// MENU MOBILE (HAMBURGER)
-// ========================================
-const menuToggle = document.getElementById('menuToggle');
-const nav = document.getElementById('nav');
-
-menuToggle.addEventListener('click', () => {
-  nav.classList.toggle('active');
-});
-
-document.querySelectorAll('.nav__link').forEach(link => {
-  link.addEventListener('click', () => {
-    nav.classList.remove('active');
+/* -------------------------------------------------------------
+   3) TABS DO CARDÁPIO
+------------------------------------------------------------- */
+function inicializarTabs() {
+  const tabs = document.querySelectorAll(".tab");
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((t) => {
+        t.classList.remove("is-active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("is-active");
+      tab.setAttribute("aria-selected", "true");
+      renderizarCardapio(tab.dataset.category);
+    });
   });
-});
+}
 
-// ========================================
-// FORMA DE PAGAMENTO
-// ========================================
-const paymentMethod = document.getElementById('paymentMethod');
-const changeField = document.getElementById('changeField');
-const changeFor = document.getElementById('changeFor');
+/* -------------------------------------------------------------
+   4) HEADER — muda de aparência depois de rolar a página
+------------------------------------------------------------- */
+function inicializarHeaderScroll() {
+  const header = document.getElementById("header");
+  if (!header) return;
+  const aoRolar = () => {
+    header.classList.toggle("is-scrolled", window.scrollY > 40);
+  };
+  window.addEventListener("scroll", aoRolar, { passive: true });
+  aoRolar();
+}
 
-paymentMethod.addEventListener('change', () => {
-  if (paymentMethod.value === 'Dinheiro') {
-    changeField.classList.add('active');
-  } else {
-    changeField.classList.remove('active');
-    changeFor.value = '';
-  }
-});
+/* -------------------------------------------------------------
+   5) MENU MOBILE
+------------------------------------------------------------- */
+function inicializarMenuMobile() {
+  const toggle = document.getElementById("navToggle");
+  const nav = document.getElementById("nav");
+  if (!toggle || !nav) return;
 
-// ========================================
-// FINALIZAR PEDIDO VIA WHATSAPP
-// ========================================
-checkoutBtn.addEventListener('click', () => {
-  const nameInput = document.getElementById('customerName');
-  const addressInput = document.getElementById('customerAddress');
-
-  const customerName = nameInput.value.trim();
-  const customerAddress = addressInput.value.trim();
-  const payment = paymentMethod.value;
-  const change = changeFor.value.trim();
-
-  // Validações
-  if (cart.length === 0) {
-    showToast('Seu carrinho está vazio!');
-    return;
-  }
-
-  if (!customerName) {
-    showToast('Por favor, informe seu nome.');
-    nameInput.focus();
-    return;
-  }
-
-  if (!customerAddress) {
-    showToast('Por favor, informe o endereço de entrega.');
-    addressInput.focus();
-    return;
-  }
-
-  if (!payment) {
-    showToast('Por favor, selecione a forma de pagamento.');
-    paymentMethod.focus();
-    return;
-  }
-
-  if (payment === 'Dinheiro' && !change) {
-    showToast('Informe o valor para troco.');
-    changeFor.focus();
-    return;
-  }
-
-  // Montagem da mensagem
-  let message = '🍔 *NOVO PEDIDO - BURGER & CO.*\n\n';
-  message += '*Itens do pedido:*\n';
-
-  cart.forEach(item => {
-    message += `▪ ${item.qty}x ${item.name} - ${formatPrice(item.price * item.qty)}\n`;
+  toggle.addEventListener("click", () => {
+    const aberto = nav.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", String(aberto));
   });
 
-  message += `\n*Total: ${formatPrice(getCartTotal())}*\n`;
-  message += '\n----------------------------\n';
-  message += `*Nome:* ${customerName}\n`;
-  message += `*Endereço de entrega:* ${customerAddress}\n`;
-  message += `*Forma de pagamento:* ${payment}\n`;
+  // Fecha o menu ao clicar em um link (melhora a navegação em mobile)
+  nav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
 
-  if (payment === 'Dinheiro') {
-    message += `*Troco para:* ${change}\n`;
+/* -------------------------------------------------------------
+   6) CONTADOR ANIMADO DOS NÚMEROS (stats)
+   Dispara só quando a seção entra na tela, via IntersectionObserver.
+------------------------------------------------------------- */
+function animarContador(elemento, alvo) {
+  const duracao = 1400; // ms
+  const inicio = performance.now();
+
+  function passo(agora) {
+    const progresso = Math.min((agora - inicio) / duracao, 1);
+    // easeOutQuad — desacelera perto do final, fica mais natural que linear
+    const valorAtual = Math.floor(alvo * (1 - Math.pow(1 - progresso, 2)));
+    elemento.textContent = valorAtual;
+    if (progresso < 1) requestAnimationFrame(passo);
+    else elemento.textContent = alvo;
   }
+  requestAnimationFrame(passo);
+}
 
-  message += '\nAguardo a confirmação. Obrigado!';
+function inicializarContadores() {
+  const secaoStats = document.getElementById("stats");
+  if (!secaoStats) return;
 
-  const encodedMessage = encodeURIComponent(message);
-  const whatsappURL = `https://api.whatsapp.com/send?phone=${5585991067509}&text=${encodedMessage}`;
+  const numeros = secaoStats.querySelectorAll(".stats__number");
+  const observer = new IntersectionObserver(
+    (entradas, obs) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting) {
+          numeros.forEach((num) => animarContador(num, Number(num.dataset.target)));
+          obs.disconnect(); // anima uma única vez
+        }
+      });
+    },
+    { threshold: 0.4 }
+  );
+  observer.observe(secaoStats);
+}
 
-  window.open(whatsappURL, '_blank');
-});
-// ========================================
-// HEADER - SOMBRA AO ROLAR (opcional/visual)
-// ========================================
-window.addEventListener('scroll', () => {
-  const header = document.querySelector('.header');
-  if (window.scrollY > 20) {
-    header.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.4)';
-  } else {
-    header.style.boxShadow = 'none';
-  }
-});
+/* -------------------------------------------------------------
+   INICIALIZAÇÃO
+------------------------------------------------------------- */
+document.addEventListener("DOMContentLoaded", () => {
+  renderizarCardapio("burgers");
+  inicializarTabs();
+  inicializarHeaderScroll();
+  inicializarMenuMobile();
+  inicializarContadores();
 
-// ========================================
-// INICIALIZAÇÃO
-// ========================================
-document.addEventListener('DOMContentLoaded', () => {
-  renderMenu();
-  updateCartUI();
+  const anoEl = document.getElementById("year");
+  if (anoEl) anoEl.textContent = new Date().getFullYear();
 });

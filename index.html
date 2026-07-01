@@ -1,194 +1,464 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Burger & Co. | Hamburgueria Artesanal</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="icon" type="image/x-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWhhbWJ1cmdlci1pY29uIGx1Y2lkZS1oYW1idXJnZXIiPjxwYXRoIGQ9Ik0xMiAxNkg0YTIgMiAwIDEgMSAwLTRoMTZhMiAyIDAgMSAxIDAgNGgtNC4yNSIvPjxwYXRoIGQ9Ik01IDEyYTIgMiAwIDAgMS0yLTIgOSA3IDAgMCAxIDE4IDAgMiAyIDAgMCAxLTIgMiIvPjxwYXRoIGQ9Ik01IDE2YTIgMiAwIDAgMC0yIDIgMyAzIDAgMCAwIDMgM2gxMmEzIDMgMCAwIDAgMy0zIDIgMiAwIDAgMC0yLTJxMCAwIDAgMCIvPjxwYXRoIGQ9Im02LjY3IDEyIDYuMTMgNC42YTIgMiAwIDAgMCAyLjgtLjRsMy4xNS00LjIiLz48L3N2Zz4=">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brasa Smash — O smashburger que veio pra ficar</title>
+  <meta name="description" content="Brasa Smash: carne 100% Angus, smashada na chapa, servida na medida da fome. Peça no delivery ou visite uma das nossas unidades.">
+
+  <!-- Fontes: Bebas Neue (display/letreiro), Roboto (corpo), Space Mono (comandas/preços) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="header">
-  <div class="container header__inner">
-    <a href="#home" class="logo">Burger<span>&Co.</span></a>
+  <!-- =========================================
+       HEADER — fixo, muda de aparência no scroll
+  ========================================== -->
+  <header class="header" id="header">
+    <div class="header__inner container">
+      <a href="#topo" class="logo">
+        <span class="logo__brasa">BRASA</span><span class="logo__smash">SMASH</span>
+      </a>
 
-    <nav class="nav" id="nav">
-      <ul class="nav__list">
-        <li><a href="#home" class="nav__link">Início</a></li>
-        <li><a href="#menu" class="nav__link">Menu</a></li>
-        <li><a href="#sobre" class="nav__link">Sobre</a></li>
-        <li><a href="#contato" class="nav__link">Contato</a></li>
-      </ul>
-    </nav>
+      <nav class="nav" id="nav">
+        <a href="#sobre">Sobre</a>
+        <a href="#tecnica">Nossa técnica</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#unidades">Unidades</a>
+        <a href="#contato">Contato</a>
+      </nav>
 
-    <div class="header__actions">
-      <button class="cart-btn" id="cartBtn" aria-label="Abrir carrinho">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="9" cy="21" r="1"></circle>
-          <circle cx="20" cy="21" r="1"></circle>
-          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-        </svg>
-        <span class="cart-count" id="cartCount">0</span>
-      </button>
+      <a href="https://wa.me/5585999999999" target="_blank" rel="noopener" class="btn btn--ember header__cta">
+        Pedir no Whatsapp
+      </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
-        <span></span>
-        <span></span>
-        <span></span>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
       </button>
     </div>
-  </div>
-</header>
+  </header>
 
-<main>
+  <main id="topo">
 
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="container hero__inner">
-      <div class="hero__content">
-        <span class="hero__tag">100% Artesanal • Feito na Brasa</span>
-        <h1 class="hero__title">Sabor que <span>conquista</span> a cada mordida.</h1>
-        <p class="hero__subtitle">Ingredientes selecionados, pão brioche fresco e carnes grelhadas no ponto certo. Bem-vindo à melhor experiência burger da cidade.</p>
-        <a href="#menu" class="btn btn--primary">Ver Cardápio</a>
-      </div>
-      <div class="hero__image">
-        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1000&auto=format&fit=crop" alt="Hambúrguer artesanal suculento da Burger & Co." loading="lazy">
-      </div>
-    </div>
-  </section>
-
-  <!-- MENU -->
-  <section class="menu" id="menu">
-    <div class="container">
-      <div class="section-title">
-        <h2>Nosso <span>Cardápio</span></h2>
-        <p>Cada item preparado com cuidado e ingredientes frescos selecionados diariamente.</p>
+    <!-- =========================================
+         HERO — a tese da página: a chapa, a carne, o smash
+    ========================================== -->
+    <section class="hero">
+      <div class="hero__bg" style="background-image: url('https://images.unsplash.com/photo-1688246780164-00c01647e78c?auto=format&amp;fit=crop&amp;w=1800&amp;q=80');" aria-hidden="true"></div>
+      <div class="hero__texture" aria-hidden="true"></div>
+      <div class="hero__embers" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
 
-      <!-- HAMBURGUERES -->
-      <div class="menu__category">
-        <h3 class="menu__category-title">🍔 Hambúrgueres</h3>
-        <div class="menu__grid" id="grid-burgers"></div>
-      </div>
+      <div class="container hero__inner">
+        <p class="eyebrow">Desde 2016 · Na chapa, todo dia</p>
 
-      <!-- ACOMPANHAMENTOS -->
-      <div class="menu__category">
-        <h3 class="menu__category-title">🍟 Acompanhamentos</h3>
-        <div class="menu__grid" id="grid-sides"></div>
-      </div>
+        <h1 class="hero__title" aria-label="Brasa Smash">
+          <span class="smash-word smash-word--1">BRASA</span>
+          <span class="smash-word smash-word--2">SMASH</span>
+        </h1>
 
-      <!-- BEBIDAS -->
-      <div class="menu__category">
-        <h3 class="menu__category-title">🥤 Bebidas</h3>
-        <div class="menu__grid" id="grid-drinks"></div>
-      </div>
+        <p class="hero__subtitle">
+          Carne 100% Angus prensada na chapa quente até formar a crosta.
+          Pão macio, ingrediente na medida certa, sem talher, sem enrolação.
+        </p>
 
-    </div>
-  </section>
-
-  <!-- SOBRE -->
-  <section class="about" id="sobre">
-    <div class="container about__inner">
-      <div class="about__image">
-        <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?q=80&w=900&auto=format&fit=crop" alt="Interior aconchegante da hamburgueria Burger & Co." loading="lazy">
-      </div>
-      <div class="about__content">
-        <div class="section-title section-title--left">
-          <h2>Sobre a <span>Burger & Co.</span></h2>
+        <div class="hero__actions">
+          <a href="#cardapio" class="btn btn--ember">Ver cardápio</a>
+          <a href="https://wa.me/5585999999999" target="_blank" rel="noopener" class="btn btn--ghost">Pedir agora</a>
         </div>
-        <p>Desde o primeiro dia, nosso compromisso é simples: usar ingredientes frescos, carnes de procedência selecionada e pães artesanais assados diariamente. Cada burger é montado na hora, com carinho e atenção aos detalhes, para entregar uma experiência de sabor única em cada visita.</p>
+      </div>
 
-        <div class="about__info">
-          <div class="info-card">
-            <h4>⏰ Horário de Funcionamento</h4>
-            <p>Terça a Domingo<br>18h às 23h</p>
+      <a href="#sobre" class="hero__scroll" aria-label="Rolar para a próxima seção">
+        <span></span>
+        rolar
+      </a>
+    </section>
+
+    <!-- =========================================
+         SOBRE — a história, curta e direta
+    ========================================== -->
+    <section class="sobre" id="sobre">
+      <div class="container sobre__grid">
+        <div class="sobre__text">
+          <p class="eyebrow eyebrow--dark"></p>
+          <h2 class="section-title">Lanche bom não precisa <br> de prato e talher.</h2>
+          <p>
+            A Brasa Smash nasceu contra a onda das hamburguerias gourmet: sanduíches
+            despretensiosos, feitos com técnica de verdade e vendidos em embalagem
+            descartável, no balcão, na velocidade que a fome pede.
+          </p>
+          <p>
+            Usamos a técnica <strong>smash</strong> — a carne é prensada com força
+            direto na chapa quente, o que caramboliza a superfície e cria uma crosta
+            crocante que segura todo o suco por dentro. Simples assim, difícil de
+            copiar bem.
+          </p>
+          <p>
+            Não tem prato, não tem talher e não tem pressa em complicar. O cardápio
+            é curto de propósito: menos opção, mais cuidado em cada uma delas.
+          </p>
+
+          <blockquote class="quote">
+            <p>"A gente não inventou o smashburger, só trouxe ele pra perto de casa — e sem cobrar caro por isso."</p>
+            <cite>— fundadores da Brasa Smash</cite>
+          </blockquote>
+
+          <div class="stats" id="stats">
+            <div class="stats__item" data-count="9">
+              <span class="stats__number" data-target="10">0</span>
+              <span class="stats__label">anos de chapa</span>
+            </div>
+            <div class="stats__item" data-count="12">
+              <span class="stats__number" data-target="12">0</span>
+              <span class="stats__label">unidades</span>
+            </div>
+            <div class="stats__item" data-count="15">
+              <span class="stats__number" data-target="15">0</span>
+              <span class="stats__label">mil lanches / ano</span>
+            </div>
+            <div class="stats__item" data-count="3">
+              <span class="stats__number" data-target="3">0</span>
+              <span class="stats__label">estados</span>
+            </div>
           </div>
-          <div class="info-card">
-            <h4>📍 Endereço</h4>
-            <p>Rua das Brasas, 245<br>Aldeota, Fortaleza - CE</p>
+        </div>
+
+        <div class="sobre__visual">
+          <figure class="photo-frame">
+            <img src="https://images.unsplash.com/photo-1603508102983-99b101395d1a?auto=format&fit=crop&w=900&q=80" alt="Smashburger com queijo derretido e alface, montado no pão brioche">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         GALERIA — fotos reais em loop contínuo (banco de imagens)
+    ========================================== -->
+    <section class="galeria-section">
+      <div class="container galeria-section__head">
+        <p class="eyebrow">Direto da chapa</p>
+        <h2 class="section-title section-title--light">Um pouco do que sai daqui.</h2>
+      </div>
+
+      <div class="galeria" aria-label="Galeria de fotos dos nossos lanches">
+        <div class="galeria__track">
+          <figure class="galeria__item"><img src="https://images.unsplash.com/photo-1688246780164-00c01647e78c?auto=format&fit=crop&w=900&q=80" alt="Cheeseburger artesanal em tábua de madeira"><figcaption>Carne 100% Angus</figcaption></figure>
+          <figure class="galeria__item"><img src="https://images.unsplash.com/photo-1692018078783-d081885d71a6?auto=format&fit=crop&w=900&q=80" alt="Batatas fritas crocantes sendo servidas"><figcaption>Batata rústica</figcaption></figure>
+          <figure class="galeria__item"><img src="https://images.unsplash.com/photo-1630825533949-74f62f54553a?auto=format&fit=crop&w=900&q=80" alt="Anéis de cebola empanados e crocantes"><figcaption>Anéis de cebola</figcaption></figure>
+          <figure class="galeria__item"><img src="https://images.unsplash.com/photo-1603508102983-99b101395d1a?auto=format&fit=crop&w=900&q=80" alt="Hambúrguer com queijo derretido e alface"><figcaption>Crosta na chapa</figcaption></figure>
+          <figure class="galeria__item"><img src="https://images.unsplash.com/photo-1653085315536-1379bc836161?auto=format&fit=crop&w=900&q=80" alt="Milkshake de chocolate em copo de vidro"><figcaption>Milkshake da casa</figcaption></figure>
+          <!-- Conjunto duplicado para o loop infinito ficar sem emenda -->
+          <figure class="galeria__item"><img src="https://images.unsplash.com/photo-1688246780164-00c01647e78c?auto=format&fit=crop&w=900&q=80" alt="Cheeseburger artesanal em tábua de madeira"><figcaption>Carne 100% Angus</figcaption></figure>
+          <figure class="galeria__item"><img src="https://images.unsplash.com/photo-1692018078783-d081885d71a6?auto=format&fit=crop&w=900&q=80" alt="Batatas fritas crocantes sendo servidas"><figcaption>Batata rústica</figcaption></figure>
+          <figure class="galeria__item"><img src="https://images.unsplash.com/photo-1630825533949-74f62f54553a?auto=format&fit=crop&w=900&q=80" alt="Anéis de cebola empanados e crocantes"><figcaption>Anéis de cebola</figcaption></figure>
+          <figure class="galeria__item"><img src="https://images.unsplash.com/photo-1603508102983-99b101395d1a?auto=format&fit=crop&w=900&q=80" alt="Hambúrguer com queijo derretido e alface"><figcaption>Crosta na chapa</figcaption></figure>
+          <figure class="galeria__item"><img src="https://images.unsplash.com/photo-1653085315536-1379bc836161?auto=format&fit=crop&w=900&q=80" alt="Milkshake de chocolate em copo de vidro"><figcaption>Milkshake da casa</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         TÉCNICA — processo real, por isso a numeração faz sentido aqui
+    ========================================== -->
+    <section class="tecnica" id="tecnica">
+      <div class="container">
+        <p class="eyebrow eyebrow--dark">Como fazemos</p>
+        <h2 class="section-title">Do disco de carne <br> à crosta perfeita.</h2>
+        <p class="tecnica__intro">Nada de segredo escondido: é técnica, temperatura certa e repetição. O mesmo processo, todo santo dia, em qualquer uma das nossas 12 unidades.</p>
+
+        <div class="tecnica__grid">
+          <article class="tecnica__step">
+            <span class="tecnica__number">01</span>
+            <h3>Moída na hora</h3>
+            <p>Carne 100% Angus, moída todos os dias, sem conservantes e sem enrolação.</p>
+          </article>
+          <article class="tecnica__step">
+            <span class="tecnica__number">02</span>
+            <h3>Smash na chapa</h3>
+            <p>O disco é prensado com força direto na chapa em alta temperatura.</p>
+          </article>
+          <article class="tecnica__step">
+            <span class="tecnica__number">03</span>
+            <h3>Sela o suco</h3>
+            <p>Poucos segundos de cada lado bastam pra formar a crosta e reter o suco.</p>
+          </article>
+          <article class="tecnica__step">
+            <span class="tecnica__number">04</span>
+            <h3>Monta e embala</h3>
+            <p>Pão carimbado na brasa, ingrediente na medida certa, pronto pra viagem.</p>
+          </article>
+        </div>
+
+        <div class="tecnica__banner">
+          <span class="tecnica__banner-numero">&lt; 40 min</span>
+          <span class="tecnica__banner-texto">é o tempo médio entre o pedido chegar na cozinha e o lanche sair embalado pro balcão ou pro entregador.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         CARDÁPIO — estilizado como comanda de cozinha (assinatura visual)
+    ========================================== -->
+    <section class="cardapio" id="cardapio">
+      <div class="container">
+        <p class="eyebrow">O que sai da chapa</p>
+        <h2 class="section-title section-title--light">Cardápio</h2>
+
+        <div class="cardapio__banner">
+          <img src="https://images.unsplash.com/photo-1692018078783-d081885d71a6?auto=format&fit=crop&w=1400&q=80" alt="Batatas fritas crocantes recém-saídas da fritadeira">
+        </div>
+
+        <div class="cardapio__tabs" id="tabs" role="tablist" aria-label="Categorias do cardápio">
+          <button class="tab is-active" data-category="burgers" role="tab" aria-selected="true">Burgers</button>
+          <button class="tab" data-category="hotdogs" role="tab" aria-selected="false">Hot Dogs</button>
+          <button class="tab" data-category="acompanhamentos" role="tab" aria-selected="false">Acompanhamentos</button>
+          <button class="tab" data-category="sobremesas" role="tab" aria-selected="false">Sobremesas</button>
+          <button class="tab" data-category="bebidas" role="tab" aria-selected="false">Bebidas</button>
+        </div>
+
+        <p class="cardapio__nota">Preços válidos para consumo no balcão e delivery, embalagem para viagem já incluída. Itens marcados com "Duplo" saem com 2 carnes smash de 100g cada.</p>
+
+        <div class="cardapio__grid" id="menuGrid">
+          <!-- Os cards de comanda são injetados via JS a partir de js/script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         DEPOIMENTOS — voz de quem já pediu, reforça a prova social dos números
+    ========================================== -->
+    <section class="depoimentos">
+      <div class="container">
+        <p class="eyebrow eyebrow--dark">Direto do balcão</p>
+        <h2 class="section-title">O que dizem <br> por aí.</h2>
+
+        <div class="depoimentos__grid">
+          <figure class="depoimento">
+            <blockquote>Já perdi as contas de quantas vezes vim só pelo Duplo Fumaça. Uma vez é pouco.</blockquote>
+            <figcaption>Marina Alencar <span>— Fortaleza, CE</span></figcaption>
+          </figure>
+          <figure class="depoimento">
+            <blockquote>Peço pelo Whatsapp toda sexta depois do expediente. Chega quentinho e no horário certo.</blockquote>
+            <figcaption>Ricardo Teixeira <span>— Recife, PE</span></figcaption>
+          </figure>
+          <figure class="depoimento">
+            <blockquote>A crosta da carne não tem comparação. Virou parada obrigatória depois do trabalho.</blockquote>
+            <figcaption>Juliana Prado <span>— Salvador, BA</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         PROMOÇÃO / CTA delivery
+    ========================================== -->
+    <section class="promo">
+      <div class="promo__bg" style="background-image: url('https://images.unsplash.com/photo-1692018078783-d081885d71a6?auto=format&fit=crop&w=1800&q=80');" aria-hidden="true"></div>
+      <div class="container promo__inner">
+        <div class="promo__col">
+          <p class="eyebrow">Direto na sua casa</p>
+          <h2 class="section-title section-title--light">Sem sair do sofá, <br> sem sair da fome.</h2>
+          <p class="promo__text">Pedimos pra você: escolha o app de entrega ou fale direto com a nossa cozinha pelo Whatsapp. Sem taxa escondida, sem letra pequena.</p>
+
+          <div class="promo__actions">
+            <a href="https://wa.me/5585999999999" target="_blank" rel="noopener" class="btn btn--ember">Whatsapp</a>
+            <a href="#" target="_blank" rel="noopener" class="btn btn--ghost">iFood</a>
+            <a href="#" target="_blank" rel="noopener" class="btn btn--ghost">Rappi</a>
           </div>
         </div>
 
-        <div class="social-icons" id="contato">
-          <a href="#" class="social-icon" aria-label="Instagram">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"></line></svg>
-          </a>
-          <a href="#" class="social-icon" aria-label="Facebook">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
-          </a>
-          <a href="#" class="social-icon" aria-label="WhatsApp">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-          </a>
+        <dl class="promo__info">
+          <div>
+            <dt>Pedido mínimo</dt>
+            <dd>R$ 25</dd>
+          </div>
+          <div>
+            <dt>Tempo médio</dt>
+            <dd>35–45 min</dd>
+          </div>
+          <div>
+            <dt>Área de entrega</dt>
+            <dd>Raio de 6 km</dd>
+          </div>
+          <div>
+            <dt>Horário do delivery</dt>
+            <dd>11h às 23h, todos os dias</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- =========================================
+         UNIDADES
+    ========================================== -->
+    <section class="unidades" id="unidades">
+      <div class="container">
+        <p class="eyebrow eyebrow--dark">Onde estamos</p>
+        <h2 class="section-title">12 unidades, <br> uma só chapa quente.</h2>
+        <p class="unidades__intro">Presentes em 7 cidades de 3 estados do Nordeste. Todas seguem o mesmo padrão: chapa quente, carne moída na hora e o mesmo cardápio, de ponta a ponta.</p>
+
+        <div class="unidades__grid">
+          <article class="unidades__card">
+            <div class="unidades__card-head">
+              <h3>Fortaleza, CE</h3>
+              <span class="unidades__badge">2 lojas</span>
+            </div>
+            <p class="unidades__endereco">Av. Beira Mar, 1200 — Meireles</p>
+            <p class="unidades__horario">Seg a Dom · 11h às 23h</p>
+            <a href="https://wa.me/5585999999999" target="_blank" rel="noopener" class="unidades__tel">(85) 3033-4455</a>
+          </article>
+
+          <article class="unidades__card">
+            <div class="unidades__card-head">
+              <h3>Maracanaú, CE</h3>
+              <span class="unidades__badge">1 loja</span>
+            </div>
+            <p class="unidades__endereco">Av. Dedé Brasil, 480 — Centro</p>
+            <p class="unidades__horario">Seg a Dom · 11h às 22h</p>
+            <a href="https://wa.me/5585999999999" target="_blank" rel="noopener" class="unidades__tel">(85) 3034-1122</a>
+          </article>
+
+          <article class="unidades__card">
+            <div class="unidades__card-head">
+              <h3>Caucaia, CE</h3>
+              <span class="unidades__badge">1 loja</span>
+            </div>
+            <p class="unidades__endereco">Av. Frei Ícaro, 210 — Centro</p>
+            <p class="unidades__horario">Ter a Dom · 11h às 22h</p>
+            <a href="https://wa.me/5585999999999" target="_blank" rel="noopener" class="unidades__tel">(85) 3037-8899</a>
+          </article>
+
+          <article class="unidades__card">
+            <div class="unidades__card-head">
+              <h3>Recife, PE</h3>
+              <span class="unidades__badge">2 lojas</span>
+            </div>
+            <p class="unidades__endereco">Av. Domingos Ferreira, 560 — Boa Viagem</p>
+            <p class="unidades__horario">Seg a Dom · 11h às 23h</p>
+            <a href="https://wa.me/5581999999999" target="_blank" rel="noopener" class="unidades__tel">(81) 3022-3344</a>
+          </article>
+
+          <article class="unidades__card">
+            <div class="unidades__card-head">
+              <h3>Olinda, PE</h3>
+              <span class="unidades__badge">1 loja</span>
+            </div>
+            <p class="unidades__endereco">Av. Getúlio Vargas, 90 — Bairro Novo</p>
+            <p class="unidades__horario">Qua a Dom · 12h às 22h</p>
+            <a href="https://wa.me/5581999999999" target="_blank" rel="noopener" class="unidades__tel">(81) 3023-5566</a>
+          </article>
+
+          <article class="unidades__card">
+            <div class="unidades__card-head">
+              <h3>Salvador, BA</h3>
+              <span class="unidades__badge">3 lojas</span>
+            </div>
+            <p class="unidades__endereco">Av. Oceânica, 745 — Barra</p>
+            <p class="unidades__horario">Seg a Dom · 11h às 23h</p>
+            <a href="https://wa.me/5571999999999" target="_blank" rel="noopener" class="unidades__tel">(71) 3011-7788</a>
+          </article>
+
+          <article class="unidades__card">
+            <div class="unidades__card-head">
+              <h3>Feira de Santana, BA</h3>
+              <span class="unidades__badge">2 lojas</span>
+            </div>
+            <p class="unidades__endereco">Av. Maria Quitéria, 300 — Centro</p>
+            <p class="unidades__horario">Seg a Sáb · 11h às 22h</p>
+            <a href="https://wa.me/5575999999999" target="_blank" rel="noopener" class="unidades__tel">(75) 3012-9900</a>
+          </article>
+
+          <article class="unidades__card unidades__card--futuro">
+            <div class="unidades__card-head">
+              <h3>Em breve</h3>
+              <span class="unidades__badge unidades__badge--futuro">Novidade</span>
+            </div>
+            <p class="unidades__endereco">Estamos de olho em Aracaju e João Pessoa pra 2027.</p>
+            <a href="mailto:contato@brasasmash.com.br" class="unidades__tel">Quer trazer a Brasa Smash pra sua cidade? Fale com a gente</a>
+          </article>
         </div>
       </div>
+    </section>
+
+    <!-- =========================================
+         CTA final — trabalhe com a gente
+    ========================================== -->
+    <section class="cta-final" id="contato">
+      <div class="container cta-final__inner">
+        <h2 class="section-title section-title--light">Quer fazer parte <br> desse time?</h2>
+        <p class="cta-final__texto">Vagas abertas em Fortaleza, Recife e Salvador. Time novo toda semana, chapa nunca esfria.</p>
+
+        <div class="cta-final__chips">
+          <span>Cozinha</span>
+          <span>Atendimento</span>
+          <span>Entrega</span>
+          <span>Gestão de loja</span>
+        </div>
+
+        <a href="mailto:contato@brasasmash.com.br" class="btn btn--ember">Trabalhe conosco</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================
+       FOOTER
+  ========================================== -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <span class="logo">
+          <span class="logo__brasa">BRASA</span><span class="logo__smash">SMASH</span>
+        </span>
+        <p>O smashburger que veio pra ficar. Carne boa, sem pesar no bolso.</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Institucional</h4>
+        <a href="#sobre">Sobre</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#unidades">Unidades</a>
+        <a href="#contato">Trabalhe conosco</a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Fale com a gente</h4>
+        <a href="mailto:sac@brasasmash.com.br">sac@brasasmash.com.br</a>
+        <a href="https://wa.me/5585999999999" target="_blank" rel="noopener">(85) 99999-9999</a>
+        <p class="footer__nota">Atendimento 11h às 23h, todos os dias.</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Formas de pagamento</h4>
+        <p class="footer__nota">Pix, cartão de crédito e débito, e vale-refeição nas unidades físicas.</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Redes sociais</h4>
+        <a href="#" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" target="_blank" rel="noopener">TikTok</a>
+        <a href="#" target="_blank" rel="noopener">Youtube</a>
+      </div>
     </div>
-  </section>
 
-</main>
-
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="container">
-    <p>&copy; 2026 Burger & Co. Todos os direitos reservados.</p>
-  </div>
-</footer>
-
-<!-- CART MODAL -->
-<div class="cart-overlay" id="cartOverlay"></div>
-<aside class="cart-modal" id="cartModal">
-  <div class="cart-modal__header">
-    <h3>Seu Carrinho</h3>
-    <button class="cart-close" id="cartClose" aria-label="Fechar carrinho">&times;</button>
-  </div>
-
-  <div class="cart-modal__body" id="cartBody">
-    <p class="cart-empty" id="cartEmptyMsg">Seu carrinho está vazio.</p>
-  </div>
-
-  <div class="cart-modal__footer">
-    <div class="cart-total">
-      <span>Total</span>
-      <strong id="cartTotal">R$ 0,00</strong>
+    <div class="container footer__bottom">
+      <span>© <span id="year"></span> Brasa Smash. Todos os direitos reservados.</span>
+      <span>Feito com fome e chapa quente.</span>
     </div>
+  </footer>
 
-    <div class="cart-form">
-      <div class="cart-form">
-  <label for="customerName">Nome completo</label>
-  <input type="text" id="customerName" placeholder="Seu nome">
+  <!-- Botão flutuante do Whatsapp -->
+  <a href="https://wa.me/5585999999999" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Falar no Whatsapp">
+    <svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor" aria-hidden="true">
+      <path d="M16 2C8.3 2 2 8.3 2 16c0 2.6.7 5 1.9 7.1L2 30l7.2-1.9C11.2 29.3 13.5 30 16 30c7.7 0 14-6.3 14-14S23.7 2 16 2zm0 25.4c-2.2 0-4.3-.6-6.1-1.7l-.4-.3-4 1 1.1-3.9-.3-.4C4.9 20.2 4.3 18.2 4.3 16 4.3 9.6 9.6 4.3 16 4.3S27.7 9.6 27.7 16 22.4 27.4 16 27.4zm6-8.2c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.3-.7.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.7.1-.1.6-.7.8-1 .2-.3.1-.5 0-.7-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1.1-1.1 2.6 0 1.5 1.1 3 1.3 3.2.2.3 2.2 3.4 5.4 4.6 3.2 1.2 3.2.8 3.8.7.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/>
+    </svg>
+  </a>
 
-  <label for="customerAddress">Endereço de entrega</label>
-  <input type="text" id="customerAddress" placeholder="Rua, número, bairro">
-
-  <label for="paymentMethod">Forma de pagamento</label>
-  <select id="paymentMethod">
-    <option value="">Selecione...</option>
-    <option value="Dinheiro">Dinheiro</option>
-    <option value="Cartão de Crédito">Cartão de Crédito</option>
-    <option value="Cartão de Débito">Cartão de Débito</option>
-    <option value="Pix">Pix</option>
-  </select>
-
-  <div class="change-field" id="changeField">
-    <label for="changeFor">Troco para quanto?</label>
-    <input type="text" id="changeFor" placeholder="Ex: R$ 50,00">
-  </div>
-</div>
-    </div>
-
-    <button class="btn btn--whatsapp" id="checkoutBtn">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.74.46 3.42 1.32 4.9L2 22l5.32-1.39a9.9 9.9 0 0 0 4.72 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.13-2.9-7.01A9.85 9.85 0 0 0 12.04 2zm5.81 14.06c-.25.7-1.45 1.34-2 1.42-.51.08-1.16.11-1.87-.12-.43-.13-.99-.32-1.7-.62-3-1.29-4.96-4.31-5.11-4.51-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.19 1.05-2.49.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.33.02.53-.1.2-.15.32-.3.49-.15.17-.32.38-.45.51-.15.15-.31.31-.13.61.18.3.81 1.34 1.74 2.17 1.2 1.07 2.21 1.4 2.52 1.55.31.15.49.13.67-.05.18-.18.78-.91.99-1.22.2-.31.41-.26.69-.16.28.1 1.76.83 2.06.98.3.15.5.23.57.36.07.13.07.75-.18 1.45z"/></svg>
-      Finalizar Pedido via WhatsApp
-    </button>
-  </div>
-</aside>
-
-<!-- TOAST -->
-<div class="toast" id="toast"></div>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

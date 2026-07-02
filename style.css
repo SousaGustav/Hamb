@@ -147,7 +147,7 @@ button:focus-visible {
 
 .logo {
   font-family: var(--fonte-display);
-  font-size: 1.8rem;
+  font-size: 1.4rem;
   letter-spacing: 0.04em;
   display: inline-flex;
 }
@@ -171,6 +171,45 @@ button:focus-visible {
 .nav a:hover::after { width: 100%; }
 
 .header__cta { flex-shrink: 0; }
+
+/* Botão de carrinho no header (desktop) */
+.cart-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--papel);
+  flex-shrink: 0;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.cart-toggle:hover { background: rgba(245,239,227,0.08); }
+.cart-toggle__badge {
+  position: absolute;
+  top: -4px; right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--brasa);
+  color: var(--carvao);
+  font-family: var(--fonte-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Pulso rápido quando um item é adicionado — chama atenção sem ser um alerta invasivo */
+.cart-toggle.pulse,
+.cart-float.pulse { animation: cartPulse 0.4s ease; }
+@keyframes cartPulse {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
 
 .nav-toggle {
   display: none;
@@ -531,7 +570,7 @@ button:focus-visible {
 }
 .cardapio__banner img {
   width: 100%;
-  height: 500px;
+  height: 220px;
   object-fit: cover;
   filter: saturate(0.95) brightness(0.85);
   display: block;
@@ -622,6 +661,76 @@ button:focus-visible {
 }
 .ticket__price-label { font-size: 0.72rem; color: #6b6153; text-transform: uppercase; }
 .ticket__price-value { font-size: 1.15rem; color: var(--brasa-escura); }
+
+/* Seletor de porção (Único / Duplo) — pills lado a lado, uma ativa por vez */
+.ticket__porcoes {
+  display: flex;
+  gap: 8px;
+}
+.porcao {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(18,13,10,0.18);
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: #5c5346;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.porcao span { font-size: 0.85rem; font-weight: 700; color: var(--brasa-escura); }
+.porcao.is-active {
+  border-color: var(--brasa);
+  background: rgba(255,83,34,0.08);
+  color: var(--carvao);
+}
+.porcao.is-active span { color: var(--vermelho); }
+
+/* Linha de ação: contador de quantidade + botão de adicionar */
+.ticket__add {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.ticket__qty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(18,13,10,0.18);
+  border-radius: 999px;
+  padding: 4px 6px;
+  flex-shrink: 0;
+}
+.qty-btn {
+  width: 24px; height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--carvao);
+  font-size: 1rem;
+  line-height: 1;
+  transition: background 0.2s ease;
+}
+.qty-btn:hover { background: rgba(18,13,10,0.08); }
+.qty-value {
+  min-width: 16px;
+  text-align: center;
+  font-family: var(--fonte-mono);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.ticket__add-btn {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: 0.78rem;
+}
+.ticket__add-btn:disabled { opacity: 0.75; cursor: default; }
 
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(14px); }
@@ -859,16 +968,14 @@ button:focus-visible {
 }
 
 /* =============================================================
-   BOTÃO FLUTUANTE WHATSAPP
+   BOTÕES FLUTUANTES — Whatsapp + Carrinho, empilhados no canto
    ============================================================= */
-.whatsapp-float {
+.whatsapp-float,
+.cart-float {
   position: fixed;
-  bottom: 24px;
   right: 24px;
   width: 56px; height: 56px;
   border-radius: 50%;
-  background: #25D366;
-  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -876,7 +983,200 @@ button:focus-visible {
   z-index: 90;
   transition: transform 0.2s ease;
 }
+.whatsapp-float {
+  bottom: 24px;
+  background: #25D366;
+  color: #fff;
+}
 .whatsapp-float:hover { transform: scale(1.08); }
+
+.cart-float {
+  bottom: 92px; /* fica empilhado acima do botão do Whatsapp */
+  background: var(--brasa);
+  color: var(--carvao);
+}
+.cart-float:hover { transform: scale(1.08); }
+.cart-float__badge {
+  position: absolute;
+  top: -4px; right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--carvao);
+  color: var(--papel);
+  border: 2px solid var(--papel);
+  font-family: var(--fonte-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Esconde o botão flutuante em desktop, já que o carrinho fica no header */
+@media (min-width: 761px) {
+  .cart-float { display: none; }
+}
+
+/* =============================================================
+   CARRINHO — overlay + painel lateral (drawer)
+   ============================================================= */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(18,13,10,0.6);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+  z-index: 110;
+}
+.cart-overlay.is-open { opacity: 1; visibility: visible; }
+
+.cart-drawer {
+  position: fixed;
+  top: 0; right: 0;
+  bottom: 0;
+  width: min(400px, 100vw);
+  background: var(--papel);
+  color: var(--carvao);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  z-index: 120;
+  box-shadow: -20px 0 40px rgba(0,0,0,0.3);
+}
+.cart-drawer.is-open { transform: translateX(0); }
+
+.cart-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 24px;
+  border-bottom: 1px solid rgba(18,13,10,0.12);
+  flex-shrink: 0;
+}
+.cart-drawer__head h2 {
+  font-family: var(--fonte-display);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 1.4rem;
+}
+.cart-drawer__close {
+  width: 32px; height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--carvao);
+  transition: background 0.2s ease;
+}
+.cart-drawer__close:hover { background: rgba(18,13,10,0.08); }
+
+.cart-drawer__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+}
+
+.cart-empty {
+  text-align: center;
+  padding: 60px 10px;
+  color: #6b6153;
+}
+.cart-empty p:first-child { font-family: var(--fonte-display); font-size: 1.2rem; letter-spacing: 0.02em; color: var(--carvao); margin-bottom: 6px; }
+.cart-empty__dica { font-size: 0.85rem; }
+
+.cart-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px dashed rgba(18,13,10,0.15);
+}
+.cart-item__info { display: flex; flex-direction: column; gap: 3px; }
+.cart-item__nome {
+  font-family: var(--fonte-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  font-size: 1rem;
+}
+.cart-item__variante {
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  color: #6b6153;
+  text-transform: uppercase;
+}
+.cart-item__controles {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.ticket__qty--sm { padding: 2px 4px; gap: 6px; }
+.ticket__qty--sm .qty-btn { width: 20px; height: 20px; font-size: 0.85rem; }
+.cart-item__subtotal {
+  font-family: var(--fonte-mono);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--brasa-escura);
+  min-width: 64px;
+  text-align: right;
+}
+.cart-item__remover {
+  color: #9a8f7d;
+  font-size: 1.2rem;
+  line-height: 1;
+  width: 22px; height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.cart-item__remover:hover { background: rgba(168,20,12,0.1); color: var(--vermelho); }
+
+.cart-drawer__footer {
+  flex-shrink: 0;
+  padding: 20px 24px 24px;
+  border-top: 1px solid rgba(18,13,10,0.12);
+}
+.cart-drawer__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+.cart-drawer__total span {
+  font-family: var(--fonte-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  color: #6b6153;
+}
+.cart-drawer__total strong {
+  font-family: var(--fonte-display);
+  font-size: 1.6rem;
+  color: var(--carvao);
+  letter-spacing: 0.01em;
+}
+.cart-drawer__nota {
+  font-size: 0.78rem;
+  color: #6b6153;
+  margin-bottom: 14px;
+}
+.cart-drawer__enviar { width: 100%; }
+.cart-drawer__footer.is-disabled .cart-drawer__enviar {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Impede o scroll da página de fundo enquanto o carrinho está aberto */
+body.no-scroll { overflow: hidden; }
 
 /* =============================================================
    RESPONSIVO
@@ -897,7 +1197,10 @@ button:focus-visible {
 @media (max-width: 760px) {
   .nav { display: none; }
   .header__cta { display: none; }
+  .cart-toggle { display: none; } /* no mobile o carrinho vive no botão flutuante */
   .nav-toggle { display: flex; }
+
+  .cart-drawer { width: 100vw; }
 
   .stats { grid-template-columns: repeat(2, auto); }
   .tecnica__grid { grid-template-columns: 1fr; }
